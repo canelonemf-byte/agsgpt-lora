@@ -1,20 +1,82 @@
-AGs-Core v3.6 — avisos de terceros y atribuciones
+agsgpt-lora — avisos de terceros y atribuciones
+Autoría del código propio: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA (MIT, ver LICENSE).
 
-1) app/ags_local/model.py (AGsGPT: CausalSelfAttention, Block, generate con top-k,
+1) agsgpt/model.py (AGsGPT: CausalSelfAttention, Block, generate con top-k,
    inicialización normal std=0.02) sigue de cerca el diseño de:
    - minGPT  — https://github.com/karpathy/minGPT  — Copyright (c) 2020 Andrej Karpathy — MIT License
    - nanoGPT — https://github.com/karpathy/nanoGPT — Copyright (c) 2022 Andrej Karpathy — MIT License
-   Texto de la licencia MIT de estos proyectos: ver https://github.com/karpathy/nanoGPT/blob/master/LICENSE
-   (debe conservarse el aviso de copyright si se redistribuye código derivado).
+   Texto completo de ambas licencias: anexos A y B (debe conservarse el aviso de copyright
+   si se redistribuye código derivado).
 
-2) app/ags_local/model.py (LoRALinear: B=0, A con kaiming_uniform a=sqrt(5), escala alpha/r):
+2) agsgpt/model.py (LoRALinear: B=0, A con kaiming_uniform a=sqrt(5), escala alpha/r):
    - Hu, E. J. et al. "LoRA: Low-Rank Adaptation of Large Language Models", ICLR 2022. arXiv:2106.09685
    - loralib — https://github.com/microsoft/LoRA — Copyright (c) Microsoft Corporation — MIT License
+   Texto completo de la licencia: anexo C.
 
 3) Arquitectura Transformer: Vaswani, A. et al. "Attention Is All You Need", NeurIPS 2017.
 
-4) Dependencias (licencias propias): FastAPI (MIT), Starlette (BSD-3), Uvicorn (BSD-3),
-   httpx (BSD-3), pydantic (MIT), python-dotenv (BSD-3), PyTorch (BSD-3), pytest (MIT).
-   Proveedores LLM vía LiteLLM (MIT): sujetos a sus propios términos de uso.
+4) Dependencias de este repositorio (licencias propias): PyTorch (BSD-3), pytest (MIT).
 
-5) Excluido a propósito: código de plantilla de la plataforma Grok presente en la app
+5) Excluido a propósito: código de plantilla de la plataforma Grok presente en la app de origen;
+   no forma parte de este repositorio.
+
+------------------------------------------------------------------------
+Anexo A — minGPT (https://github.com/karpathy/minGPT/blob/master/LICENSE)
+------------------------------------------------------------------------
+The MIT License (MIT) Copyright (c) 2020 Andrej Karpathy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+------------------------------------------------------------------------
+Anexo B — nanoGPT (https://github.com/karpathy/nanoGPT/blob/master/LICENSE)
+------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2022 Andrej Karpathy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------
+Anexo C — loralib / microsoft/LoRA (https://github.com/microsoft/LoRA/blob/main/LICENSE.md)
+------------------------------------------------------------------------
+MIT License
+
+Copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE

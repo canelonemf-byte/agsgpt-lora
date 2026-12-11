@@ -1,29 +1,31 @@
+# CI de agsgpt-lora — Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA (MIT)
 name: ci
 on:
   push:
     branches: [main, master]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  py_compile:
+  tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - name: Compilar módulos Python
+        run: python -m compileall -q agsgpt tests
+      - name: Instalar torch CPU y pytest
         run: |
-          set -e
-          mapfile -t files < <(find . -name '*.py' -not -path './.git/*' -not -path './.venv/*' -not -path './venv/*' -not -path '*/__pycache__/*')
-          if [ ${#files[@]} -eq 0 ]; then echo "Sin archivos Python"; exit 0; fi
-          python -m py_compile "${files[@]}"
-          echo "py_compile OK (${#files[@]} archivos)"
-      - name: Tests (si existen)
-        run: |
-          if [ -d tests ] || [ -d test ]; then
-            pip install pytest -q || true
-            python -m pytest -q || true
-          else
-            echo "Sin directorio tests"
-          fi
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.0"
+          pip install pytest
+      - name: Comprobar que torch está disponible (los tests no deben saltarse)
+        run: python -c "import torch; print('torch', torch.__version__)"
+      - name: Tests
+        run: python -m pytest -q -rs
