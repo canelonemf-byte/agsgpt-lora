@@ -1,5 +1,14 @@
-agsgpt-lora — avisos de terceros y atribuciones
-Autoría del código propio: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA (MIT, ver LICENSE).
+agsgpt-lora — avisos de terceros, licencias y atribuciones
+Autoría: Lázaro López Paz, innovador, El Prat de Llobregat, Barcelona, España (con asistencia de IA).
+ORCID: 0000-0001-8601-1963. Sin afiliación institucional.
+
+Licencias de este repositorio:
+- Código fuente (agsgpt/, src/, tests/, web/): Licencia MIT (ver LICENSE).
+- Documentación (README.md, REFERENCIAS.md, docs/) y corpus original en castellano
+  (data/corpus/llp_corpus_es_v1.jsonl): Licencia Creative Commons Attribution 4.0
+  International (CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/).
+
+Atribuciones de terceros y referencias verificadas:
 
 1) agsgpt/model.py (AGsGPT: CausalSelfAttention, Block, generate con top-k,
    inicialización normal std=0.02) sigue de cerca el diseño de:
@@ -13,11 +22,21 @@ Autoría del código propio: Lázaro López Paz, El Prat de Llobregat, Barcelona
    - loralib — https://github.com/microsoft/LoRA — Copyright (c) Microsoft Corporation — MIT License
    Texto completo de la licencia: anexo C.
 
-3) Arquitectura Transformer: Vaswani, A. et al. "Attention Is All You Need", NeurIPS 2017.
+3) Arquitectura Transformer: Vaswani, A. et al. "Attention Is All You Need", NeurIPS 2017. arXiv:1706.03762
 
-4) Dependencias de este repositorio (licencias propias): PyTorch (BSD-3), pytest (MIT).
+4) agsgpt/gguf_guard.py (implementación propia en Python puro bajo MIT):
+   - Motivado por el aviso de seguridad de JFrog Security Research (diciembre de 2026) sobre
+     inyección de instrucciones en plantillas tokenizer.chat_template de archivos GGUF y Modelfile.
+   - Especificación de formato binario GGUF v2/v3 (ggerganov/ggml, MIT).
 
-5) Excluido a propósito: código de plantilla de la plataforma Grok presente en la app de origen;
+5) Modelos base candidatos documentados en docs/MODELOS_BASE_CPU.md (no incluidos en este repo):
+   - HuggingFaceTB/SmolLM2-135M y SmolLM2-135M-Instruct — Apache-2.0 (verificado 2026-12-29).
+   - allenai/olmicro-275m-base — Apache-2.0 (verificado 2026-12-29).
+   - allenai/olmicro-450m-base — Apache-2.0 (verificado 2026-12-29).
+
+6) Dependencias de este repositorio (licencias propias): PyTorch (BSD-3-Clause), pytest (MIT).
+
+7) Excluido a propósito: código de plantilla de la plataforma Grok presente en la app de origen;
    no forma parte de este repositorio.
 
 ------------------------------------------------------------------------
@@ -79,4 +98,4 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE
+SOFTWARE.
