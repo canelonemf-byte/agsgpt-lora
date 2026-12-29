@@ -1,4 +1,5 @@
-# CI de agsgpt-lora — Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA (MIT)
+# CI de agsgpt-lora — Lázaro López Paz, innovador, El Prat de Llobregat, Barcelona, España (con asistencia de IA)
+# ORCID: 0000-0001-8601-1963 | Sin afiliación institucional | Licencia: MIT
 name: ci
 on:
   push:
@@ -19,13 +20,15 @@ jobs:
         with:
           python-version: '3.11'
       - name: Compilar módulos Python
-        run: python -m compileall -q agsgpt tests
+        run: python -m compileall -q agsgpt src tests
       - name: Instalar torch CPU y pytest
         run: |
           python -m pip install --upgrade pip
           pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.0"
           pip install pytest
-      - name: Comprobar que torch está disponible (los tests no deben saltarse)
-        run: python -c "import torch; print('torch', torch.__version__)"
-      - name: Tests
-        run: python -m pytest -q -rs
+      - name: Comprobar que torch está disponible en CPU
+        run: python -c "import torch; print('torch', torch.__version__, 'cuda:', torch.cuda.is_available())"
+      - name: Validar corpus JSONL (CC BY 4.0)
+        run: python -m agsgpt.corpus --check
+      - name: Ejecutar suite completa de tests (sin saltos silenciosos)
+        run: python -m pytest -v -rs
